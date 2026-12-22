@@ -4,67 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#070d2e">
+<meta name="theme-color" content="#0b0505">
 <title>Mama, mám pre teba darček</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#070d2e;
-  --deep:#0d1650;
-  --plum:#3a1f62;
-  --ember:#b4566b;
-  --gold:#e2bb6e;
-  --gold-hi:#f6e3a8;
-  --ink:#10163f;
-  --text:#eef1fb;
-  --muted:#a9b4da;
+  --night:#070d2e;--deep:#0d1650;--gold:#e2bb6e;--gold-hi:#f6e3a8;--ink:#10163f;--text:#eef1fb;--muted:#a9b4da;
+  --alarm:#ff2d2d;--warn:#ffd400;--coal:#0b0505;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{
-  background:var(--night);color:var(--text);
-  font-family:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:17px;line-height:1.5;min-height:100dvh;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:var(--coal);color:var(--text);font-family:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,.big{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:700;text-wrap:balance}
 
-/* ---------- Úvod: večerná obloha nad zámkom ---------- */
-.intro{
-  position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
-  padding:calc(env(safe-area-inset-top,0px) + 56px) 24px 0;text-align:center;overflow:hidden;
-  background:
-    radial-gradient(120% 55% at 50% 100%,rgba(226,160,110,.55),rgba(180,86,107,.28) 38%,rgba(58,31,98,0) 70%),
-    linear-gradient(180deg,#070d2e 0%,#141a5e 42%,#3a1f62 78%,#6a2f6c 100%);
-}
-.intro h1{font-size:clamp(38px,11vw,54px);line-height:1.05;max-width:12ch;position:relative;z-index:2}
-.stars{position:absolute;inset:0;pointer-events:none;z-index:1}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold-hi);opacity:.85}
-.stars i:nth-child(3n){width:2px;height:2px;opacity:.6}
-.stars i:nth-child(5n){width:4px;height:4px;opacity:.95}
+/* ---------- Falošné varovanie ---------- */
+.scam{min-height:100dvh;background:radial-gradient(120% 60% at 50% 0%,#3a0808,#0b0505 70%);padding:0 0 40px;text-align:center}
+.stripe{height:22px;background:repeating-linear-gradient(-45deg,var(--warn) 0 16px,#111 16px 32px);margin-top:env(safe-area-inset-top,0px)}
+.scam .wrap{max-width:440px;margin:0 auto;padding:22px 20px 0}
+.alarm{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.scam h1{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:clamp(34px,10.5vw,50px);line-height:1.02;color:var(--warn);text-transform:uppercase;animation:flicker 3.2s infinite}
+.sub{margin-top:10px;font-family:Anton,Impact,sans-serif;font-size:1.15rem;color:#fff;letter-spacing:.03em}
+.timer{display:inline-block;margin-top:14px;padding:6px 14px;border:2px solid var(--alarm);border-radius:6px;font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:1.3rem;color:var(--alarm);background:rgba(255,45,45,.08)}
+@keyframes flicker{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:1}98%{opacity:.7}}
 
-.seal{
-  position:relative;z-index:3;margin-top:44px;width:150px;height:150px;border:0;padding:0;border-radius:50%;cursor:pointer;
-  background:radial-gradient(circle at 35% 30%,#f7e6b0 0 8%,var(--gold) 38%,#b98a37 100%);
-  box-shadow:0 0 0 6px rgba(226,187,110,.22),0 10px 34px rgba(0,0,0,.45),inset 0 -6px 12px rgba(120,80,20,.45);
-  display:grid;place-items:center;color:var(--ink);
-  animation:breathe 3s ease-in-out infinite;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-}
-.seal::before{content:"";position:absolute;inset:14px;border-radius:50%;border:2px dashed rgba(16,22,63,.55)}
-.seal span{position:relative;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.7rem;letter-spacing:.02em}
-.seal:focus-visible{outline:3px solid var(--gold-hi);outline-offset:6px}
-.seal.pop{animation:pop .55s cubic-bezier(.5,-.3,.7,1) forwards}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes pop{to{transform:scale(.2) rotate(40deg);opacity:0}}
-.hint{position:relative;z-index:3;margin-top:22px;color:var(--muted);max-width:26ch}
+.card{margin-top:24px}
+.card .lbl{font-size:.92rem;color:#c9b8b8;margin-bottom:8px}
+.scratch{position:relative;width:100%;height:190px;border-radius:14px;overflow:hidden;background:#1a0b0b;border:3px solid var(--alarm);box-shadow:0 0 28px rgba(255,45,45,.35)}
+.under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 16px;gap:6px;background:linear-gradient(160deg,#ffe65a,var(--warn));color:#1b0a0a}
+.under .alarm{font-size:clamp(26px,8vw,36px);line-height:1.05}
+.under small{font-size:.92rem;font-weight:600;line-height:1.3;max-width:30ch}
+.foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
+.foil.gone{opacity:0;pointer-events:none}
+.qtext{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-size:1.4rem;line-height:1.2;color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{font:inherit;font-weight:600;font-size:1.05rem;text-align:left;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid var(--warn);background:#1a0b0b;color:#fff;cursor:pointer}
+.opt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.opt.bad{opacity:.45;text-decoration:line-through;border-color:#6b4b00}
+.opt.good{background:var(--warn);color:#1b0a0a}
+.qmsg{margin-top:12px;min-height:3em;font-weight:600;color:var(--warn)}
+.card.nope{animation:shake .4s}
+.res{border-radius:14px;border:3px solid var(--alarm);box-shadow:0 0 28px rgba(255,45,45,.35);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px;gap:6px;background:linear-gradient(160deg,#ffe65a,var(--warn));color:#1b0a0a}
+.res .alarm{font-size:clamp(26px,8vw,36px);line-height:1.05}
+.res small{font-size:.92rem;font-weight:600;line-height:1.3;max-width:30ch}
+.kscene{border:3px solid var(--alarm);border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(255,45,45,.35);line-height:0}
+.kscene svg{width:100%;height:auto;display:block}
+.kg{fill:#3b1409;cursor:pointer;outline:none}
+.kg .hit{fill:transparent}
+.kg:focus-visible .hop{filter:drop-shadow(0 0 3px #fff)}
+.kg.found{fill:var(--warn);pointer-events:none}
+.kg.found .hop{animation:hop .55s ease-out}
+.kg.glow:not(.found) .hop{animation:glowfill 1s ease-in-out infinite alternate}
+@keyframes hop{40%{transform:translateY(-16px)}}
+@keyframes glowfill{to{fill:#ff7a3d}}
+.gcount{margin-top:10px;font-family:Anton,Impact,sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--warn)}
+.skipscratch{margin-top:8px;background:none;border:0;color:#a88;font:inherit;font-size:.9rem;text-decoration:underline;padding:10px;cursor:pointer}
+.skipscratch:focus-visible,.btn:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
 
-.castle{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:36vh;z-index:2;display:block}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.sbtn{font-family:Anton,Impact,sans-serif;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;min-height:56px;border-radius:10px;cursor:pointer;border:3px solid var(--alarm);background:var(--alarm);color:#fff}
+.sbtn.ghost{background:transparent;color:var(--alarm)}
+.sbtn:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+.nope{margin-top:14px;color:var(--warn);font-weight:600;min-height:1.5em}
+.tiny{margin-top:26px;font-size:.82rem;color:#8c7474}
+
+/* ---------- Hackeri ---------- */
+.hack{min-height:100dvh;background:#020a03;color:#39ff6a;font-family:"Courier New",ui-monospace,monospace;padding:calc(env(safe-area-inset-top,0px) + 34px) 20px 40px}
+.hack .wrap{max-width:440px;margin:0 auto}
+.hack h2{font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:1.35rem;line-height:1.2;color:#39ff6a;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 12px rgba(57,255,106,.55)}
+#term{margin-top:22px;min-height:230px;font-size:1rem;line-height:1.55}
+#term div{opacity:0;animation:typein .25s forwards}
+#term .err{color:#ff4d4d;font-weight:700}
+#term .ok{color:#d8ffe2}
+@keyframes typein{to{opacity:1}}
+.hpct{margin-top:18px;font-size:clamp(54px,18vw,78px);font-weight:700;line-height:1;text-shadow:0 0 18px rgba(57,255,106,.5)}
+.hbar{margin-top:12px;height:14px;border:2px solid #39ff6a;border-radius:3px;overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:#39ff6a;transition:width .3s ease-out}
+.hack.fail .hpct,.hack.fail h2{color:#ff4d4d;text-shadow:0 0 14px rgba(255,77,77,.6)}
+.hack.fail .hbar{border-color:#ff4d4d}.hack.fail .hbar i{background:#ff4d4d}
+.hack.shake .wrap{animation:shake .4s 3}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.skipgag{margin-top:26px;background:none;border:0;color:#5f7a66;font:inherit;font-size:.85rem;text-decoration:underline;padding:10px;cursor:pointer}
+.skipgag:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+
+/* ---------- „Niečo sa pokazilo" ---------- */
+.oops{min-height:100dvh;background:#0f0f14;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 60px) 24px 40px}
+.oops .wrap{max-width:420px;margin:0 auto}
+.tri{width:96px;height:84px;margin:0 auto 22px;position:relative}
+.tri svg{width:100%;height:100%;display:block}
+.oops h2{font-family:Jost,system-ui,sans-serif;font-weight:600;font-size:1.9rem;line-height:1.15;color:#fff}
+.oops .code{margin-top:10px;font-family:"Courier New",ui-monospace,monospace;color:#ff8d8d;font-size:.95rem}
+.oops p.msg{margin-top:16px;color:#c9c9d6;max-width:32ch;margin-inline:auto}
+.bar{margin:26px auto 0;width:100%;max-width:320px;height:10px;border-radius:99px;background:#2a2a36;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--alarm);border-radius:99px}
+.bar.run i{width:100%;transition:width 9s linear}
+.redir{margin-top:14px;font-family:"Courier New",ui-monospace,monospace;color:#ff8d8d;min-height:3em}
+.punch{margin-top:6px;color:var(--warn);font-weight:600;min-height:3em}
 
 /* ---------- Odhalenie ---------- */
 .reveal{
@@ -111,61 +150,164 @@ h1,h2,.big{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font
 .reply{margin-top:22px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.9rem;line-height:1.1;max-width:14ch}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 
+
+.reveal h2{margin-top:0}
+.t-row dt{flex:0 0 76px}
+.ticket + .ticket{margin-top:26px}
+.ticket.d2.in{animation-delay:.6s}
+.again{margin-top:38px;background:none;border:0;color:var(--muted);font:inherit;font-size:.95rem;text-decoration:underline;padding:12px;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.fine{margin-top:14px;font-size:.82rem;line-height:1.35;opacity:.7}
+.btn{font:inherit;font-weight:500;min-height:52px;padding:12px 20px;border-radius:14px;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:var(--gold-hi);text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.solid{background:var(--gold);color:var(--ink);font-weight:600}
+
 @media (prefers-reduced-motion:reduce){
-  .seal,.seal.pop{animation:none}
-  .seal.pop{opacity:0}
+  .card.nope,.kg.found .hop,.kg.glow:not(.found) .hop{animation:none}
+  .scam h1{animation:none}
+  .hack.shake .wrap{animation:none}
+  #term div{animation:none;opacity:1}
   .ticket.in{animation:none}
+  .foil{transition:none}
 }
 </style>
 </head>
 <body>
 
 <main>
-<section class="intro" id="intro">
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <h1 id="title">Mama, mám pre teba darček.</h1>
-  <button class="seal" id="seal" aria-label="Otvoriť darček"><span>Otvor</span></button>
-  <p class="hint">Klepni na pečať.</p>
-  <svg class="castle" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-<g fill="#0d1650"><path d="M40,100 H360 V160 H40 Z M40,100 h9 v-8 h-9 Z M58,100 h9 v-8 h-9 Z M76,100 h9 v-8 h-9 Z M94,100 h9 v-8 h-9 Z M112,100 h9 v-8 h-9 Z M130,100 h9 v-8 h-9 Z M148,100 h9 v-8 h-9 Z M166,100 h9 v-8 h-9 Z M184,100 h9 v-8 h-9 Z M202,100 h9 v-8 h-9 Z M220,100 h9 v-8 h-9 Z M238,100 h9 v-8 h-9 Z M256,100 h9 v-8 h-9 Z M274,100 h9 v-8 h-9 Z M292,100 h9 v-8 h-9 Z M310,100 h9 v-8 h-9 Z M328,100 h9 v-8 h-9 Z "/><path d="M58,52 H112 V160 H58 Z M58,52 h8 v-7 h-8 Z M73,52 h8 v-7 h-8 Z M88,52 h8 v-7 h-8 Z "/><path d="M288,64 H342 V160 H288 Z M288,64 h8 v-7 h-8 Z M303,64 h8 v-7 h-8 Z M318,64 h8 v-7 h-8 Z "/><path d="M163,64 H237 V160 H163 Z M163,64 h8 v-7 h-8 Z M177,64 h8 v-7 h-8 Z M191,64 h8 v-7 h-8 Z M205,64 h8 v-7 h-8 Z M219,64 h8 v-7 h-8 Z "/></g>
-<g fill="#13206e"><path d="M54,52 H116 L85,8 Z M284,64 H346 L315,22 Z M159,64 H241 L200,14 Z"/></g>
-<path d="M200,14 V2 M200,2 l12,4 l-12,4" stroke="#e2bb6e" stroke-width="1.4" fill="#e2bb6e" opacity=".9"/>
-<path d="M186,160 V134 A14,14 0 0 1 214,134 V160 Z" fill="#e2bb6e" opacity=".75"/>
-<rect x="78" y="72" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="78" y="100" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="94" y="86" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="308" y="84" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="308" y="112" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="324" y="98" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="184" y="84" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="208" y="84" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="184" y="112" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/><rect x="208" y="112" width="6" height="10" rx="3" fill="#e2bb6e" opacity=".8"/>
-</svg>
+<section class="scam" id="scam">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Pozor! Boli ste vybraná!</h1>
+    <p class="sub">Vaša odmena čaká</p>
+    <div class="timer" id="timer" aria-hidden="true">Ponuka vyprší: 02:59</div>
+
+    <div class="card" id="card1">
+      <p class="lbl">Odpovedzte správne a zistíte, čo ste získali:</p>
+      <div id="quiz">
+        <p class="qtext">Ktorý týždenník dostávate v predplatnom už 10 rokov?</p>
+        <div class="opts" id="opts">
+          <button class="opt" data-ok="0" data-m="Takto by ste sa nesmiali. Skúste znova.">Trend</button>
+          <button class="opt" data-ok="0" data-m="Zatiaľ nie ste na zozname miliardárov. Skúste znova.">Forbes</button>
+          <button class="opt" data-ok="1" data-m="">Plus 7 dní</button>
+          <button class="opt" data-ok="0" data-m="Zaujímavé čítanie, ale nie. Skúste znova.">Návod k mikrovlnke</button>
+        </div>
+        <p class="qmsg" id="qmsg" aria-live="polite"></p>
+      </div>
+      <div class="res" id="res1" hidden><span class="alarm">Správne! Pozor!</span><span class="alarm">Získavate ročné predplatné</span><small>týždenníka Plus 7 dní. Predplatné sa automaticky predlžuje. Zrušenie nie je možné.</small></div>
+      <button class="skipscratch" id="r1">Preskočiť otázku</button>
+    </div>
+
+    <div class="card" id="card2" hidden>
+      <p class="lbl">Nájdite 5 klokanov a zistíte, čo ešte získavate:</p>
+      <div id="game">
+        <div class="kscene" id="kscene"><svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Púšť s klokanmi">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1f62"/><stop offset=".55" stop-color="#c4466b"/><stop offset="1" stop-color="#ffb26b"/></linearGradient>
+        <symbol id="kg" viewBox="0 0 100 100" overflow="visible">
+          <path d="M32,74 C18,80 9,90 3,98 L15,99 C27,92 38,86 50,82 Z"/>
+          <path d="M33,80 C24,62 32,42 46,31 C54,26 62,30 62,38 C65,52 63,68 57,80 Z"/>
+          <path d="M51,19 C50,10 61,9 66,14 L79,23 L73,28 L64,29 C56,29 51,25 51,19 Z"/>
+          <path d="M54,13 L51,1 L60,11 Z"/><path d="M60,11 L63,0 L67,13 Z"/>
+          <path d="M61,38 L74,46 L72,51 L59,45 Z"/>
+          <ellipse cx="50" cy="77" rx="14" ry="13"/>
+          <path d="M40,86 L58,90 L88,92 L89,98 L48,98 L36,93 Z"/>
+        </symbol>
+      </defs>
+      <rect width="360" height="250" fill="url(#sky)"/>
+      <circle cx="170" cy="122" r="36" fill="#ffd27a" opacity=".92"/>
+      <path d="M0,136 C50,118 90,126 140,132 C200,138 250,116 360,128 L360,250 L0,250 Z" fill="#8a3358"/>
+      <path d="M0,168 C70,150 120,166 190,160 C250,154 300,158 360,150 L360,250 L0,250 Z" fill="#b24a3c"/>
+      <path d="M0,208 C80,192 150,206 230,200 C290,196 330,200 360,196 L360,250 L0,250 Z" fill="#cf6a3a"/>
+      <g fill="#27502f"><rect x="118" y="168" width="9" height="40" rx="4.5"/><rect x="107" y="182.0" width="7" height="12.0" rx="3.5"/><rect x="107" y="188.0" width="13" height="7" rx="3.5"/><rect x="131" y="176.0" width="7" height="12.8" rx="3.5"/><rect x="125" y="182.8" width="13" height="7" rx="3.5"/></g><g fill="#27502f"><rect x="318" y="160" width="9" height="44" rx="4.5"/><rect x="307" y="175.4" width="7" height="13.2" rx="3.5"/><rect x="307" y="182.6" width="13" height="7" rx="3.5"/><rect x="331" y="168.8" width="7" height="14.08" rx="3.5"/><rect x="325" y="176.88000000000002" width="13" height="7" rx="3.5"/></g><g fill="#27502f"><rect x="8" y="196" width="9" height="34" rx="4.5"/><rect x="-3" y="207.9" width="7" height="10.2" rx="3.5"/><rect x="-3" y="212.1" width="13" height="7" rx="3.5"/><rect x="21" y="202.8" width="7" height="10.88" rx="3.5"/><rect x="15" y="207.68" width="13" height="7" rx="3.5"/></g>
+      <ellipse cx="256" cy="212" rx="14" ry="7" fill="#8f4a2e"/><ellipse cx="96" cy="222" rx="11" ry="5.5" fill="#8f4a2e"/><ellipse cx="320" cy="226" rx="16" ry="7" fill="#8f4a2e"/>
+      <g class="kg" data-i="1" transform="translate(18,112)" tabindex="0" role="button" aria-label="Klokan 1"><g class="hop"><use href="#kg" width="40" height="40"/></g><circle class="hit" cx="20.0" cy="24.0" r="26"/></g>
+    <g class="kg" data-i="2" transform="translate(262,108)" tabindex="0" role="button" aria-label="Klokan 2"><g class="hop"><use href="#kg" width="46" height="46"/></g><circle class="hit" cx="23.0" cy="27.599999999999998" r="26"/></g>
+    <g class="kg" data-i="3" transform="translate(52,150)" tabindex="0" role="button" aria-label="Klokan 3"><g class="hop"><use href="#kg" width="82" height="82"/></g><circle class="hit" cx="41.0" cy="49.199999999999996" r="41.0"/></g>
+    <g class="kg" data-i="4" transform="translate(206,156)" tabindex="0" role="button" aria-label="Klokan 4"><g class="hop"><use href="#kg" width="72" height="72"/></g><circle class="hit" cx="36.0" cy="43.199999999999996" r="36.0"/></g>
+    <g class="kg" data-i="5" transform="translate(146,96)" tabindex="0" role="button" aria-label="Klokan 5"><g class="hop"><use href="#kg" width="30" height="30"/></g><circle class="hit" cx="15.0" cy="18.0" r="26"/></g>
+    
+    </svg></div>
+        <p class="gcount" id="gcount" aria-live="polite">Nájdené: 0 z 5</p>
+      </div>
+      <div class="res" id="res2" hidden><span class="alarm">Pozor č. 2</span><span class="alarm">Získavate delegáciu do Austrálie</span><small>Termín: jeseň 2027. V cene tlmočník a nosič batožiny. Zrušenie nie je možné.</small></div>
+      <button class="skipscratch" id="r2">Preskočiť hru</button>
+    </div>
+
+    <div class="choices" id="choices" hidden>
+      <button class="sbtn" id="agree">Súhlasím</button>
+      <button class="sbtn ghost" id="disagree">Nesúhlasím</button>
+      <p class="nope" id="nope" aria-live="polite"></p>
+    </div>
+
+    <p class="tiny">Žart. Nič nezadávaj, nič sa neplatí.</p>
+  </div>
+</section>
+
+<section class="hack" id="hack" hidden>
+  <div class="wrap">
+    <h2 id="htitle">Hackeri vám kradnú zážitok</h2>
+    <div id="term" aria-live="polite"></div>
+    <div class="hpct" id="hpct" aria-hidden="true">0 %</div>
+    <div class="hbar" aria-hidden="true"><i id="hbar"></i></div>
+    <button class="skipgag" id="skip1">Preskočiť</button>
+    <p class="tiny">Žart. Nič nezadávaj, nič sa neplatí.</p>
+  </div>
+</section>
+
+<section class="oops" id="oops" hidden>
+  <div class="wrap">
+    <div class="tri" aria-hidden="true"><svg viewBox="0 0 96 84"><path d="M48 6 L90 78 H6 Z" fill="none" stroke="#ff2d2d" stroke-width="6" stroke-linejoin="round"/><rect x="44.5" y="30" width="7" height="26" rx="3" fill="#ff2d2d"/><circle cx="48" cy="65" r="4.2" fill="#ff2d2d"/></svg></div>
+    <h2>Niečo sa pokazilo</h2>
+    <p class="code">Chyba MAMA-404</p>
+    <p class="msg">Hackeri nedokázali ukradnúť váš zážitok a vzdali to.</p>
+    <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+    <p class="redir" id="redir" aria-live="polite">Presmerovávame vás na políciu…</p>
+    <p class="punch" id="punch" aria-live="polite"></p>
+    <button class="skipgag" id="skip2">Preskočiť</button>
+    <p class="tiny">Žart. Nič nezadávaj, nič sa neplatí.</p>
+  </div>
 </section>
 
 <section class="reveal" id="reveal" hidden>
-  <h2>Mám pre teba lístky na koncert.</h2>
-  <p class="lead">Sima Magušinová na zámku v Pezinku.</p>
+  <h2>Dobre, už žartujem.</h2>
+  <p class="lead">Žiadny podvod a nič sa neplatí. Toto je skutočný darček:</p>
 
-  <article class="ticket" id="ticket" aria-label="Vstupenka na koncert">
+  <article class="ticket in" id="ticket" aria-label="Darček: ročné predplatné Plus 7 dní">
     <div class="t-top">
-      <div class="t-date" aria-hidden="true">24.8.</div>
-      <div class="t-sub"><b>utorok</b>začiatok o 19:00</div>
+      <div class="t-date" aria-hidden="true">+7</div>
+      <div class="t-sub"><b>Plus 7 dní</b>ročné predplatné</div>
     </div>
     <div class="t-bot">
-      <div class="t-title">Sima Magušinová na zámku</div>
+      <div class="t-title">Tvoj týždenník aj na ďalší rok</div>
       <dl>
-        <div class="t-row"><dt>Kedy</dt><dd>utorok 24. augusta 2027, 19:00</dd></div>
-        <div class="t-row"><dt>Kde</dt><dd>Šimák Zámok Pezinok<br>Mladoboleslavská 5, Pezinok</dd></div>
+        <div class="t-row"><dt>Pre</dt><dd>Alena</dd></div>
+        <div class="t-row"><dt>Už</dt><dd>10 rokov v rade</dd></div>
+        <div class="t-row"><dt>Zrušenie</dt><dd>nie je možné (ale ani netreba)</dd></div>
       </dl>
     </div>
   </article>
 
-  <p class="count" id="count"></p>
-
-  <div class="actions">
-    <button class="btn solid" id="cal">Pridať do kalendára</button>
-    <a class="btn" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mladoboleslavsk%C3%A1+5%2C+Pezinok">Zobraziť na mape</a>
-  </div>
-
-  <p class="note">Samotné lístky ti odovzdám osobne.</p>
+  <article class="ticket d2" id="ticket2" aria-label="Darček: VIP delegácia do Austrálie, jeseň 2027">
+    <div class="t-top">
+      <div class="t-date" aria-hidden="true">2027</div>
+      <div class="t-sub"><b>jeseň</b>Austrália</div>
+    </div>
+    <div class="t-bot">
+      <div class="t-title">VIP delegácia Mama → Austrália</div>
+      <dl>
+        <div class="t-row"><dt>Vedúca</dt><dd>Alena</dd></div>
+        <div class="t-row"><dt>Tlmočník</dt><dd>syn (24 hodín denne)</dd></div>
+        <div class="t-row"><dt>V cene</dt><dd>organizovanie, rezervácie, papierovanie, nosič batožiny a odpovede na „Je tu bezpečne?" (neobmedzene)</dd></div>
+      </dl>
+      <p class="fine">Letenky a ostatné platené položky sa hradia osobitne.</p>
+    </div>
+  </article>
 
   <div class="thanks">
     <button class="btn" id="thx">Ďakujem</button>
     <p class="reply" id="reply" hidden>Ja ďakujem tebe.</p>
   </div>
+  <button class="again" id="again">Začať odznova</button>
 </section>
 </main>
 
@@ -175,34 +317,78 @@ h1,h2,.big{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---- Údaje o koncerte ---- */
-const EVENT = {
-  title: "Koncert: Sima Magušinová na zámku",
-  place: "Šimák Zámok Pezinok, Mladoboleslavská 5, Pezinok",
-  start: "20270824T170000Z",   // 19:00 letného času (UTC+2)
-  end:   "20270824T190000Z",   // koniec je odhad: 2 hodiny
-  day:   "2027-08-24"
-};
 
-/* ---- Hviezdy ---- */
+/* ---- Falošné odpočítavanie ---- */
 (function(){
-  const box = $("stars"); let seed = 7;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for(let i = 0; i < 46; i++){
-    const s = document.createElement("i");
-    s.style.left = (rnd() * 100).toFixed(1) + "%";
-    s.style.top = (rnd() * 58).toFixed(1) + "%";
-    box.appendChild(s);
-  }
+  let left = 179;
+  const el = $("timer");
+  const t = setInterval(() => {
+    left = Math.max(9, left - 1);
+    const m = String(Math.floor(left / 60)).padStart(2, "0"), s = String(left % 60).padStart(2, "0");
+    el.textContent = "Ponuka vyprší: " + m + ":" + s;
+    if(left <= 9) clearInterval(t);
+  }, 1000);
 })();
+
+/* ---- Kvíz o týždenníku ---- */
+function showChoices(){ $("choices").hidden = false; }
+let quizDone = false, gameDone = false, hintTimer = null;
+
+function finishQuiz(){
+  if(quizDone) return; quizDone = true;
+  $("quiz").hidden = true; $("r1").hidden = true; $("res1").hidden = false;
+  setTimeout(() => {
+    $("card2").hidden = false;
+    $("card2").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"});
+    hintTimer = setTimeout(() => {
+      document.querySelectorAll(".kg:not(.found)").forEach(k => k.classList.add("glow"));
+    }, 15000);
+  }, 1100);
+}
+document.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+  if(quizDone) return;
+  if(btn.dataset.ok === "1"){
+    btn.classList.add("good"); $("qmsg").textContent = "Správne!";
+    document.querySelectorAll(".opt").forEach(o => o.disabled = true);
+    setTimeout(finishQuiz, 900);
+  }else{
+    btn.classList.add("bad"); btn.disabled = true;
+    $("qmsg").textContent = btn.dataset.m;
+    const c = $("card1"); c.classList.remove("nope"); void c.offsetWidth; c.classList.add("nope");
+  }
+}));
+$("r1").addEventListener("click", finishQuiz);
+
+/* ---- Hľadanie klokanov ---- */
+let found = 0;
+function finishGame(){
+  if(gameDone) return; gameDone = true;
+  clearTimeout(hintTimer);
+  setTimeout(() => {
+    $("game").hidden = true; $("r2").hidden = true; $("res2").hidden = false;
+    setTimeout(showChoices, 500);
+  }, 800);
+}
+function foundKangaroo(k){
+  if(k.classList.contains("found")) return;
+  k.classList.add("found"); k.classList.remove("glow");
+  found++; $("gcount").textContent = found >= 5 ? "Všetci nájdení!" : "Nájdené: " + found + " z 5";
+  if(navigator.vibrate) navigator.vibrate(25);
+  if(found >= 5) finishGame();
+}
+document.querySelectorAll(".kg").forEach(k => {
+  k.addEventListener("click", () => foundKangaroo(k));
+  k.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); foundKangaroo(k); } });
+});
+$("r2").addEventListener("click", () => { document.querySelectorAll(".kg").forEach(foundKangaroo); finishGame(); });
 
 /* ---- Zlaté iskry ---- */
 function burst(x, y){
   if(reduce) return;
   const c = $("fx"), g = c.getContext("2d");
   const W = c.width = innerWidth, H = c.height = innerHeight;
-  const P = Array.from({length: 70}, () => ({
-    x, y, vx: (Math.random() - .5) * 10, vy: -Math.random() * 10 - 2,
+  const P = Array.from({length: 80}, () => ({
+    x, y, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 2,
     s: 2 + Math.random() * 4, a: 1, c: Math.random() < .5 ? "#f6e3a8" : "#e2bb6e"
   }));
   let f = 0;
@@ -217,58 +403,83 @@ function burst(x, y){
   })();
 }
 
-/* ---- Otvorenie ---- */
-let opened = false;
-$("seal").addEventListener("click", () => {
-  if(opened) return;
-  opened = true;
-  const r = $("seal").getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height / 2);
-  $("seal").classList.add("pop");
-  setTimeout(() => {
-    $("intro").hidden = true;
-    $("reveal").hidden = false;
-    window.scrollTo(0, 0);
-    $("ticket").classList.add("in");
-    $("reveal").querySelector("h2").setAttribute("tabindex", "-1");
-    $("reveal").querySelector("h2").focus({preventScroll: true});
-    countdown();
-  }, reduce ? 0 : 520);
-});
+/* ---- Odhalenie ---- */
+let shown = false;
+function showReveal(){
+  if(shown) return; shown = true;
+  clearTimers();
+  $("hack").hidden = true;
+  $("scam").hidden = true;
+  $("oops").hidden = true;
+  $("reveal").hidden = false;
+  document.body.style.background = "#070d2e";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0b1245");
+  window.scrollTo(0, 0);
+  $("ticket").classList.add("in"); $("ticket2").classList.add("in");
+  const h = $("reveal").querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true});
+  setTimeout(() => burst(innerWidth / 2, innerHeight * .35), 300);
+}
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
-/* ---- Odpočítavanie (kalendárne dni) ---- */
-function dni(n){ return n === 1 ? "1 deň" : (n >= 2 && n <= 4) ? n + " dni" : n + " dní"; }
-function countdown(){
-  const [y, m, d] = EVENT.day.split("-").map(Number);
-  const t = new Date(y, m - 1, d), now = new Date();
-  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const n = Math.round((day(t) - day(now)) / 864e5);
-  if(n > 1) $("count").textContent = "Do koncertu zostáva " + dni(n) + ".";
-  else if(n === 1) $("count").textContent = "Koncert je už zajtra.";
-  else if(n === 0) $("count").textContent = "Koncert je dnes.";
-  else $("count").hidden = true;
+function goHack(){
+  $("agree").disabled = true; $("disagree").disabled = true;
+  $("scam").hidden = true;
+  $("hack").hidden = false;
+  document.body.style.background = "#020a03";
+  window.scrollTo(0, 0);
+  const term = $("term"), pct = $("hpct"), bar = $("hbar");
+  const add = (txt, cls) => { const d = document.createElement("div"); if(cls) d.className = cls; d.textContent = txt; term.appendChild(d); };
+  const k = reduce ? 0.12 : 1;
+  const lines = [
+    [0, "> spúšťam krádež zážitku…"],
+    [1300, "> hľadám darček… nájdený"],
+    [2600, "> hľadám Plus 7 dní… nájdené"],
+    [3900, "> kradnem radosť…"],
+    [5600, "> kradnem kufre do Austrálie…"],
+    [7400, "> kradnem úsmev…"]
+  ];
+  lines.forEach(([ms, txt]) => later(() => add(txt), ms * k));
+  /* percentá skáču nepravidelne a zastavujú sa: 20 %, 50 %, 70 %… */
+  [[3500, 7], [4600, 20], [6600, 34], [7600, 50], [9200, 61], [10000, 70], [11300, 89]].forEach(([ms, v]) => later(() => {
+    pct.textContent = v + " %"; bar.style.width = v + "%";
+  }, ms * k));
+  later(() => {
+    pct.textContent = "89 %"; bar.style.width = "89%";
+    $("hack").classList.add("fail", "shake");
+    $("htitle").textContent = "Krádež zlyhala";
+    add("> CHYBA: zážitok je príliš silný", "err");
+    if(navigator.vibrate) navigator.vibrate([120, 60, 120]);
+  }, 11800 * k);
+  later(() => add("> hackeri sa vzdávajú…", "err"), 13300 * k);
+  later(goOops, 15500 * k);
 }
 
-/* ---- Kalendár (.ics) ---- */
-$("cal").addEventListener("click", () => {
-  const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Darcek//SK", "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:koncert-sima-20270824@darcek",
-    "DTSTAMP:20261222T120000Z",
-    "DTSTART:" + EVENT.start, "DTEND:" + EVENT.end,
-    "SUMMARY:" + EVENT.title,
-    "LOCATION:" + EVENT.place.replace(/,/g, "\\,"),
-    "DESCRIPTION:Darček: lístky na koncert.",
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Zajtra je koncert", "END:VALARM",
-    "END:VEVENT", "END:VCALENDAR"
-  ].join("\r\n");
-  const url = URL.createObjectURL(new Blob([ics], {type: "text/calendar;charset=utf-8"}));
-  const a = document.createElement("a");
-  a.href = url; a.download = "koncert.ics";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-});
+function goOops(){
+  clearTimers();
+  $("hack").hidden = true;
+  $("scam").hidden = true;
+  $("oops").hidden = false;
+  document.body.style.background = "#0f0f14";
+  window.scrollTo(0, 0);
+  const bar = $("bar"), redir = $("redir"), punch = $("punch");
+  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("run")));
+  const steps = [[2200, "Presmerovanie na políciu o 3…"], [4400, "Presmerovanie na políciu o 2…"], [6600, "Presmerovanie na políciu o 1…"]];
+  steps.forEach(([ms, txt]) => later(() => { redir.textContent = txt; }, reduce ? 0 : ms));
+  later(() => {
+    redir.textContent = "Spojenie s políciou prerušené.";
+    punch.textContent = "Polícia hlási: týždenník Plus 7 dní je legálny. Pokračujeme.";
+  }, reduce ? 600 : 9300);
+  later(showReveal, reduce ? 2600 : 13800);
+}
+$("agree").addEventListener("click", goHack);
+$("disagree").addEventListener("click", goHack);
+$("skip1").addEventListener("click", goOops);
+$("skip2").addEventListener("click", () => { clearTimers(); showReveal(); });
+
+/* ---- Začať odznova ---- */
+$("again").addEventListener("click", () => { location.reload(); });
 
 /* ---- Poďakovanie ---- */
 $("thx").addEventListener("click", e => {
