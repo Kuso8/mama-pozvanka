@@ -435,7 +435,7 @@ function goHack(){
   window.scrollTo(0, 0);
   const term = $("term"), pct = $("hpct"), bar = $("hbar");
   const add = (txt, cls) => { const d = document.createElement("div"); if(cls) d.className = cls; d.textContent = txt; term.appendChild(d); };
-  const k = reduce ? 0.12 : 1;
+  const k = 1; /* čas na čítanie sa neskracuje ani pri „znížený pohyb“ */
   const lines = [
     [0, "> spúšťam krádež zážitku…"],
     [1300, "> hľadám darček… nájdený"],
@@ -470,12 +470,12 @@ function goOops(){
   const bar = $("bar"), redir = $("redir"), punch = $("punch");
   requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("run")));
   const steps = [[2200, "Presmerovanie na políciu o 3…"], [4400, "Presmerovanie na políciu o 2…"], [6600, "Presmerovanie na políciu o 1…"]];
-  steps.forEach(([ms, txt]) => later(() => { redir.textContent = txt; }, reduce ? 0 : ms));
+  steps.forEach(([ms, txt]) => later(() => { redir.textContent = txt; }, ms));
   later(() => {
     redir.textContent = "Spojenie s políciou prerušené.";
     punch.textContent = "Polícia hlási: týždenník Plus 7 dní je legálny. Pokračujeme.";
-  }, reduce ? 600 : 9300);
-  later(showReveal, reduce ? 2600 : 13800);
+  }, 9300);
+  later(showReveal, 13800);
 }
 $("agree").addEventListener("click", goHack);
 $("disagree").addEventListener("click", goHack);
